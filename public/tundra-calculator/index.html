@@ -2,12 +2,21 @@
 :root{color-scheme:dark;--bg:#0b1020;--panel:#182339;--line:#374862;--txt:#f3f6ff;--sub:#b7c7d9;--blue:#6bd3fc}*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#10253b,#0b1020 45%,#13122b);color:var(--txt);font:16px/1.5 system-ui,'Noto Sans JP',sans-serif}main{max-width:800px;padding:20px 15px 70px;margin:0 auto}h1{font-size:clamp(24px,5vw,34px);line-height:1.25;margin:6px 0}p{color:var(--sub);margin:6px 0 16px}.eyebrow{font-size:12px;letter-spacing:.08em;color:#8fbbd6;text-transform:uppercase}.panel{background:#172238ee;border:1px solid var(--line);border-radius:17px;padding:17px;margin:17px 0}.control{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}.control label{font-weight:750}.control input{width:190px;max-width:100%;font:700 23px system-ui;padding:10px;border:1px solid #56667c;border-radius:10px;color:white;background:#0d182c;text-align:right}input:focus{outline:2px solid #84bbff}input[type=number]{-moz-appearance:textfield}button{background:#e0efff;color:#122035;border:0;border-radius:10px;padding:10px 16px;font-weight:750;cursor:pointer}button.secondary{background:#2c3c58;color:#ebf4ff;border:1px solid #56667c}.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.statgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat{border:1px solid var(--line);background:#101b30;border-radius:12px;padding:12px}.stat .lab{font-size:12px;color:var(--sub)}.stat .val{font-weight:800;font-size:clamp(17px,3vw,27px);font-variant-numeric:tabular-nums;white-space:nowrap}.mut{display:grid;grid-template-columns:1.2fr .75fr .85fr .85fr;align-items:center;gap:8px;padding:12px 2px;border-bottom:1px solid #334157}.mut:last-child{border-bottom:0}.mut .name{font-weight:800}.mut .sub{font-size:12px;color:var(--sub)}.mut .num{font-variant-numeric:tabular-nums;font-size:17px;text-align:right;font-weight:750}.mut input{width:92px;max-width:100%;font:750 18px system-ui;border:1px solid #54657a;background:#0d182c;color:white;border-radius:8px;padding:9px 4px;text-align:center}.mut .adjust{display:flex;justify-content:flex-end;align-items:center;gap:3px}.mut .adjust button{padding:6px 9px;background:#304059;color:white}.head{font-size:12px;color:var(--sub);font-weight:600}.muthead{display:grid;grid-template-columns:1.2fr .75fr .85fr .85fr;gap:8px;padding:5px 2px}.warn{color:#ffc588}.ok{color:#92efc1}.track{height:12px;background:#0a1426;border-radius:9px;overflow:hidden;margin:13px 0}.track>div{height:100%;width:0;background:#66c4e4;transition:width .15s}.small{font-size:12px;color:var(--sub)}.note{border-left:3px solid #83a8cf;padding:8px 12px;background:#1c2a41;border-radius:0 10px 10px 0}.foot{margin-top:28px;font-size:12px;color:#93a6ba}#status{font-weight:750}#plan{white-space:pre-wrap;line-height:1.6} @media(max-width:580px){.statgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.mut{grid-template-columns:1fr 1fr 1fr}.mut .name{grid-column:1/-1}.muthead{grid-template-columns:repeat(3,1fr)}.muthead div:first-child{display:none}.control input{width:100%}.control label{width:100%}.mut .adjust{justify-content:flex-start}}
 
 .mut .name{display:flex;align-items:center;gap:8px;min-width:0}.mutation-icon{width:clamp(48px,8vw,76px);height:clamp(48px,8vw,76px);object-fit:contain;flex-shrink:0;filter:drop-shadow(0 3px 6px #0006)}.mutation-label{min-width:0;font-weight:800;line-height:1.3}.mutation-label .english{display:block;font-size:12px;font-weight:500;opacity:.85}.multiplier{display:inline-block;font-size:15px;font-weight:850;margin-top:4px;color:var(--mutation-color);font-variant-numeric:tabular-nums}.guide-figure{margin:0;text-align:center}.guide-figure img{display:block;width:100%;max-width:540px;height:auto;margin:0 auto;border-radius:12px}.guide-figure figcaption{margin:10px 0 0;color:var(--sub);font-size:12px;line-height:1.65}.guide-multipliers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:540px;margin:12px auto 0}.guide-multipliers div{background:#101b30;border:1px solid var(--line);border-radius:9px;padding:9px 5px;font-size:12px;overflow-wrap:anywhere}.guide-multipliers strong{display:block;font-size:20px;color:#b9eaff}.guide-multipliers div:last-child strong{color:#d4b5ff}.foot a{color:#8bdcff}.muthead{grid-template-columns:1.4fr .85fr .85fr .85fr}.mut{grid-template-columns:1.4fr .85fr .85fr .85fr}@media(max-width:580px){.mut{grid-template-columns:1fr 1fr 1fr;padding:14px 0}.muthead{grid-template-columns:repeat(3,1fr)}.mut .name{gap:10px;margin-bottom:4px}.mutation-icon{width:68px;height:68px}.mutation-label .english{display:inline;margin-left:3px}.mutation-label .sub{margin-top:3px}.mut .adjust input{min-width:0;width:48px}.mut .adjust button{padding:6px 8px}}
-</style></head><body><main><div class="eyebrow">STEAL AN EGG / TUNDRA</div><h1>❄️ 変異・鱗の交換計算機</h1><p>雪の結晶から3種類の変異を、なるべく同数ずつ交換する計画を計算します。個数は自由に変更できます。</p>
-<section class="panel"><div class="control"><label for="snow">❄️ 所持している雪の結晶</label><input id="snow" type="number" min="0" step="1" inputmode="numeric" value="5300" aria-label="雪の結晶の個数"></div><div class="btns"><button id="auto">3種類を同数に自動配分</button><button id="zero" class="secondary">個数を0に戻す</button></div><p class="small">3種類を各1個ずつそろえるには、雪の結晶が2,650個必要です。</p></section>
-<section class="panel"><div class="statgrid"><div class="stat"><div class="lab">各種そろえられる数</div><div id="autoCount" class="val">2個</div></div><div class="stat"><div class="lab">計画の雪の結晶消費</div><div id="used" class="val">5,300</div></div><div class="stat"><div class="lab">残り／不足</div><div id="left" class="val ok">0</div></div></div><div class="track"><div id="progress"></div></div><div id="status" class="ok">予算内です</div></section>
-<section class="panel"><h2 style="font-size:20px;margin:0 0 10px">変異ごとの交換数 <span class="small">（手動で調整可）</span></h2><div class="muthead"><div class="head">変異</div><div class="head" style="text-align:center">欲しい変異数</div><div class="head" style="text-align:right">交換する鱗</div><div class="head" style="text-align:right">消費する雪</div></div><div id="mutations"></div><div class="note small" style="margin-top:16px">必要な鱗と雪の結晶は、欲しい変異の個数を変更すると即時更新。既に持っている鱗は差し引かない計算です。</div></section>
+
+/* Owned scale inputs and responsive budget controls */
+.mode-control{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;margin-top:14px;background:#101b30;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.mode-control strong{display:block;font-size:15px}.mode-control .small{display:block;margin-top:3px;line-height:1.5}.mode-control input{width:22px;height:22px;accent-color:#64cce9;flex-shrink:0}
+#adjustNotice{font-size:12px;color:#b9eaff;margin-top:8px;min-height:1.4em;line-height:1.55}
+.muthead,.mut{grid-template-columns:minmax(0,1.65fr) minmax(68px,.85fr) minmax(104px,1fr) minmax(68px,.85fr) minmax(68px,.85fr)}
+.mut .owned{min-width:0}.mut .owned input{width:100%;min-width:0;text-align:right;font-size:16px}.mut .adjust{justify-content:center;min-width:0}.mut .adjust input{width:52px;min-width:0}.mut .adjust button{padding:8px;min-width:27px;flex-shrink:0}.mut .num{min-width:0;overflow-wrap:anywhere}.mut .num small{display:block;font-size:11px;font-weight:500;color:var(--sub);margin-top:3px}.field-label{display:none}.mut .mutation-icon{width:clamp(42px,6vw,60px);height:clamp(42px,6vw,60px)}.stat .val{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:680px){.muthead{display:none}.mut{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 0}.mut .name{grid-column:1/-1;margin-bottom:0}.mut .mutation-icon{width:68px;height:68px}.mut .owned,.mut .desired,.mut .num{background:#101b30;border-radius:9px;padding:8px;min-width:0}.field-label{display:block;font-size:11px;font-weight:600;color:var(--sub);margin-bottom:5px;line-height:1.3}.mut .owned input{padding:7px 6px}.mut .adjust{justify-content:center;gap:4px}.mut .adjust input{width:54px;flex:1}.mut .adjust button{padding:6px 8px}.mut .num{text-align:left;font-size:18px}.mut .num small{font-size:11px}.mutation-label .english{display:inline;margin-left:4px}}
+@media(max-width:350px){.panel{padding:12px}.mut .owned,.mut .desired,.mut .num{padding:6px}.mut .adjust button{padding:5px 6px}.mut .adjust input{padding:7px 2px}}
+</style></head><body><main><div class="eyebrow">STEAL AN EGG / TUNDRA</div><h1>❄️ 変異・鱗の交換計算機</h1><p>雪の結晶と所持鱗から、3種類の変異をなるべく同数ずつ交換する計画を計算します。</p>
+<section class="panel"><div class="control"><label for="snow">❄️ 所持している雪の結晶</label><input id="snow" type="number" min="0" step="1" inputmode="numeric" value="5300" aria-label="雪の結晶の個数"></div><div class="btns"><button id="auto">3種類を同数に自動配分</button><button id="zero" class="secondary">個数を0に戻す</button></div><label class="mode-control" for="balance"><span><strong>予算内で自動調整</strong><span class="small">変更した変異数を優先し、不足時は他の変異数を減らします。OFFなら不足も表示できます。</span></span><input id="balance" type="checkbox" checked></label><p class="small" style="margin:10px 0 0">所持鱗が0の場合、3種類を各1個ずつそろえるには雪2,650個が必要です。</p></section>
+<section class="panel"><div class="statgrid"><div class="stat"><div class="lab">各種そろえられる数</div><div id="autoCount" class="val">2個</div></div><div class="stat"><div class="lab">計画の雪の結晶消費</div><div id="used" class="val">5,300</div></div><div class="stat"><div class="lab">残り／不足</div><div id="left" class="val ok">0</div></div></div><div class="track"><div id="progress"></div></div><div id="status" class="ok" aria-live="polite">予算内です</div><div id="adjustNotice" aria-live="polite"></div></section>
+<section class="panel"><h2 style="font-size:20px;margin:0 0 10px">変異ごとの交換数 <span class="small">（手動で調整可）</span></h2><div class="muthead"><div class="head">変異</div><div class="head" style="text-align:right">所持鱗</div><div class="head" style="text-align:center">欲しい変異数</div><div class="head" style="text-align:right">交換する鱗</div><div class="head" style="text-align:right">消費する雪</div></div><div id="mutations"></div><div class="note small" style="margin-top:16px">所持鱗を入力すると、足りない鱗だけを雪で交換します。自動調整ONでは変更した変異を優先し、他の変異はなるべく均等な数を残します。所持鱗は計算上の在庫で、ゲーム内の交換を実行するものではありません。</div></section>
 <section class="panel"><h2 style="font-size:19px;margin:0 0 8px">計画の詳細</h2><div id="plan"></div><div class="btns"><button id="copy" class="secondary">計算結果をコピー</button></div></section>
-<section class="panel" aria-labelledby="guide-title"><h2 id="guide-title" style="font-size:20px;margin:0 0 12px">Tundraの変異一覧</h2><figure class="guide-figure"><img id="mutation-guide-image" alt="アークティック、フロストバイト、オーロラの説明画像" width="720" height="960" loading="lazy"><div class="guide-multipliers"><div>アークティック<br>(Arctic)<strong>×2.8</strong></div><div>フロストバイト<br>(Frostbite)<strong>×3.0</strong></div><div>オーロラ<br>(Aurora)<strong>×3.2</strong></div></div><figcaption>収益倍率の参考値。複数の攻略資料で一致していますが、ゲーム内の実測・公式確定値ではありません。オーロラには×3.5とする別資料もあります。</figcaption></figure></section><footer class="foot">交換レートはこの会話で採用した暫定データ：Arctic 1雪→1鱗・650鱗／Frostbite 2雪→1鱗・400鱗／Aurora 4雪→1鱗・300鱗。ゲーム更新で変わる可能性があります。実際の交換画面を優先してください。倍率参考：<a href="https://www.stealaneggtundra.wiki/en/updates/steal-an-egg-tundra-update" rel="noopener noreferrer">Tundra攻略Wiki</a> / <a href="https://stealanegg.fun/tools/steal-an-egg-calculator/" rel="noopener noreferrer">Steal An Egg Calculator</a>（2026-12-04確認）。</footer></main>
+<section class="panel" aria-labelledby="guide-title"><h2 id="guide-title" style="font-size:20px;margin:0 0 12px">Tundraの変異一覧</h2><figure class="guide-figure"><img id="mutation-guide-image" alt="アークティック、フロストバイト、オーロラの説明画像" width="720" height="960" loading="lazy"><div class="guide-multipliers"><div>アークティック<br>(Arctic)<strong>×2.8</strong></div><div>フロストバイト<br>(Frostbite)<strong>×3.0</strong></div><div>オーロラ<br>(Aurora)<strong>×3.2</strong></div></div><figcaption>2026-12-04提供の「MUTATION MULTIPLIERS」一覧と、倍率・必要鱗数・付与成功率100%が3種とも一致。公式の更新やゲーム内の表示を優先してください。</figcaption></figure></section><footer class="foot">交換レートはこの会話で採用した暫定データ：Arctic 1雪→1鱗・650鱗／Frostbite 2雪→1鱗・400鱗／Aurora 4雪→1鱗・300鱗。ゲーム更新で変わる可能性があります。実際の交換画面を優先してください。倍率参考：<a href="https://www.stealaneggtundra.wiki/en/updates/steal-an-egg-tundra-update" rel="noopener noreferrer">Tundra攻略Wiki</a> / <a href="https://stealanegg.fun/tools/steal-an-egg-calculator/" rel="noopener noreferrer">Steal An Egg Calculator</a>（2026-12-04確認）。提供の変異倍率一覧でも3種類の数値が一致。雪から鱗への交換比率は一覧に記載がないため従来の値を使用。</footer></main>
 <script type="text/plain" id="asset-arctic.webp">
 UklGRu4+AABXRUJQVlA4WAoAAAAQAAAAvwAAtgAAQUxQSFUZAAABDARt2ybhD3t71zOIiAkgl7J4EUWVXBQaONwTmRZWQ8COgIDgdWOQye6PmPzmBDiFHXtm
 JmD+4oM1Mo4bP13xR+2fIUn+/z0CVe0ebY+xnFkO13ts27a9Z19r27ZteweLWdu2jZnuroyIzHycUxmZVZ2Vr/47IlxBklNFS3LyPgUkAUH/qci27Vpb/ifR
@@ -1501,10 +1510,96 @@ KWxAAdxZMp6qKvgH24E6D7Y0zQidFxq+Mfws8Y0bDZ2PQD517IZb7qlIAAAAAA==
 const assetUrls=Object.fromEntries(['arctic.webp', 'frostbite.webp', 'aurora.webp', 'mutation-guide.webp'].map(name=>[name,"data:image/webp;base64,"+document.getElementById("asset-"+name).textContent.replace(/\s/g,"")]));
 document.getElementById("mutation-guide-image").src=assetUrls["mutation-guide.webp"];
 const items=[{id:'arctic',name:'アークティック (Arctic)',jp:'アークティック',en:'Arctic',image:'arctic.webp',mult:2.8,rate:1,cost:650,color:'#a8ddff'},{id:'frost',name:'フロストバイト (Frostbite)',jp:'フロストバイト',en:'Frostbite',image:'frostbite.webp',mult:3.0,rate:2,cost:400,color:'#80d5ed'},{id:'aurora',name:'オーロラ (Aurora)',jp:'オーロラ',en:'Aurora',image:'aurora.webp',mult:3.2,rate:4,cost:300,color:'#cbb0ff'}];
-const $=id=>document.getElementById(id),fmt=n=>Math.trunc(n).toLocaleString('ja-JP');let stock=5300,counts=[2,2,2];
-$('mutations').innerHTML=items.map((x,i)=>`<div class="mut"><div class="name" style="--mutation-color:${x.color}"><img class="mutation-icon" src="${assetUrls[x.image]}" alt="${x.name}の変異アイコン" width="76" height="76"><div class="mutation-label"><span style="color:${x.color}">${x.jp}</span><span class="english">(${x.en})</span><div class="multiplier">×${x.mult.toFixed(1)}</div><div class="sub">${fmt(x.rate)}雪 = 1鱗 / 1変異に${fmt(x.cost)}鱗</div></div></div><div class="adjust"><button type="button" data-dec="${i}" aria-label="${x.name}を1減らす">−</button><input type="number" min="0" step="1" inputmode="numeric" id="m${i}" value="${counts[i]}" aria-label="${x.name}の欲しい個数"><button type="button" data-inc="${i}" aria-label="${x.name}を1増やす">＋</button></div><div class="num" id="sc${i}"></div><div class="num" id="sn${i}"></div></div>`).join('');
-function n(v){const x=Math.floor(Number(v));return Number.isFinite(x)?Math.min(Math.max(x,0),1e12):0}
-function update(){stock=n($('snow').value);let use=0;items.forEach((x,i)=>{counts[i]=n($('m'+i).value);$('sc'+i).textContent=fmt(counts[i]*x.cost)+'鱗';$('sn'+i).textContent=fmt(counts[i]*x.cost*x.rate)+'雪';use+=counts[i]*x.cost*x.rate});const diff=stock-use;const full=Math.floor(stock/2650);$('autoCount').textContent=fmt(full)+'個ずつ';$('used').textContent=fmt(use);$('left').textContent=diff>=0?fmt(diff):'−'+fmt(-diff);$('left').className='val '+(diff>=0?'ok':'warn');$('status').textContent=diff>=0?'✓ 予算内で交換可能':`⚠️ 雪の結晶があと${fmt(-diff)}個必要`;$('status').className=diff>=0?'ok':'warn';$('progress').style.width=(stock?Math.min(use/stock*100,100):use?100:0)+'%';$('progress').style.background=diff>=0?'#66c4e4':'#faaf7b';$('plan').textContent=items.map((x,i)=>`${x.name}（×${x.mult.toFixed(1)}）: ${fmt(counts[i])}個 → ${fmt(counts[i]*x.cost)}鱗を交換 → 雪${fmt(counts[i]*x.cost*x.rate)}個`).join('\n')+`\n合計：${fmt(counts.reduce((a,b)=>a+b,0))}個の変異／雪${fmt(use)}個消費／${diff>=0?'残り':'不足'}${fmt(Math.abs(diff))}個`}
-function setCounts(newcounts){counts=newcounts;items.forEach((x,i)=>$('m'+i).value=counts[i]);update()}
-$('snow').addEventListener('input',update);items.forEach((x,i)=>$('m'+i).addEventListener('input',update));document.querySelectorAll('[data-dec]').forEach(b=>b.addEventListener('click',()=>setCounts(counts.map((v,i)=>i===Number(b.dataset.dec)?Math.max(0,v-1):v))));document.querySelectorAll('[data-inc]').forEach(b=>b.addEventListener('click',()=>setCounts(counts.map((v,i)=>i===Number(b.dataset.inc)?v+1:v))));$('auto').addEventListener('click',()=>setCounts(Array(3).fill(Math.floor(n($('snow').value)/2650))));$('zero').addEventListener('click',()=>setCounts([0,0,0]));$('copy').addEventListener('click',async()=>{let str=$('plan').textContent+'\n所持雪：'+fmt(stock);try{await navigator.clipboard.writeText(str);$('copy').textContent='コピーしました';setTimeout(()=>$('copy').textContent='計算結果をコピー',1500)}catch(e){prompt('コピー用テキスト',str)}});update();
+const $=id=>document.getElementById(id),fmt=n=>Math.trunc(n).toLocaleString('ja-JP');let stock=5300,owned=[0,0,0],counts=[2,2,2],planCaps=[2,2,2],followEqual=true,notice="";
+$('mutations').innerHTML=items.map((x,i)=>`<div class="mut"><div class="name" style="--mutation-color:${x.color}"><img class="mutation-icon" src="${assetUrls[x.image]}" alt="${x.name}の変異アイコン" width="76" height="76"><div class="mutation-label"><span style="color:${x.color}">${x.jp}</span><span class="english">(${x.en})</span><div class="multiplier">×${x.mult.toFixed(1)}</div><div class="sub">${fmt(x.rate)}雪 = 1鱗 / 1変異に${fmt(x.cost)}鱗</div></div></div><div class="owned"><label class="field-label" for="o${i}">所持鱗</label><input type="number" min="0" max="1000000000000" step="1" inputmode="numeric" id="o${i}" value="0" aria-label="${x.name}の所持鱗数"></div><div class="desired"><label class="field-label" for="m${i}">欲しい変異数</label><div class="adjust"><button type="button" data-dec="${i}" aria-label="${x.name}を1減らす">−</button><input type="number" min="0" step="1" inputmode="numeric" id="m${i}" value="${counts[i]}" aria-label="${x.name}の欲しい個数"><button type="button" data-inc="${i}" aria-label="${x.name}を1増やす">＋</button></div></div><div class="num"><span class="field-label">交換する鱗</span><span id="sc${i}"></span><small id="ownedUse${i}"></small></div><div class="num"><span class="field-label">消費する雪</span><span id="sn${i}"></span><small id="ownedLeft${i}"></small></div></div>`).join('');
+const COSTS=[650,400,300],RATES=[1,2,4],LIMIT=1e12;
+function n(v){const x=Math.floor(Number(v));return Number.isFinite(x)?Math.min(Math.max(x,0),LIMIT):0}
+function exchange(i,count,owned){return Math.max(0,count*COSTS[i]-owned[i])}
+function snowFor(i,count,owned){return exchange(i,count,owned)*RATES[i]}
+function totalSnow(cs,owned){return cs.reduce((sum,c,i)=>sum+snowFor(i,c,owned),0)}
+function maxFor(i,budget,owned){return Math.min(LIMIT,Math.floor((owned[i]+Math.floor(budget/RATES[i]))/COSTS[i]))}
+function equalCount(budget,owned){let lo=0,hi=Math.min(...COSTS.map((_,i)=>maxFor(i,budget,owned)));while(lo<hi){const m=Math.ceil((lo+hi)/2);if(totalSnow([m,m,m],owned)<=budget)lo=m;else hi=m-1}return lo}
+function fitCounts(requested,budget,owned,priority=-1){
+  const cap=requested.map(n);
+  if(totalSnow(cap,owned)<=budget)return cap;
+  const fixed=[0,0,0];
+  if(priority>=0)fixed[priority]=Math.min(cap[priority],maxFor(priority,budget,owned));
+  const other=[0,1,2].filter(i=>i!==priority);
+  const remaining=budget-totalSnow(fixed,owned);
+  let lo=0,hi=Math.max(0,...other.map(i=>cap[i]));
+  const atLevel=k=>other.reduce((sum,i)=>sum+snowFor(i,Math.min(k,cap[i]),owned),0);
+  while(lo<hi){const m=Math.ceil((lo+hi)/2);if(atLevel(m)<=remaining)lo=m;else hi=m-1}
+  const out=fixed.slice();other.forEach(i=>out[i]=Math.min(lo,cap[i]));
+  const base=totalSnow(out,owned), candidates=other.filter(i=>out[i]<cap[i]);
+  let best=out,bestExtra=-1,bestCost=-1;
+  for(let mask=0;mask<(1<<candidates.length);mask++){
+    const trial=out.slice();let extra=0;
+    candidates.forEach((i,j)=>{if(mask&(1<<j)){trial[i]++;extra++}});
+    const cost=totalSnow(trial,owned);
+    if(cost<=budget&&(extra>bestExtra||(extra===bestExtra&&cost>bestCost))){best=trial;bestExtra=extra;bestCost=cost}
+  }
+  return best;
+}
+
+function readBudget(){stock=n($('snow').value);owned=items.map((_,i)=>n($('o'+i).value))}
+function describeAdjustment(before,after){return items.map((x,i)=>before[i]!==after[i]?x.jp+" "+fmt(before[i])+"→"+fmt(after[i]):"").filter(Boolean).join(" / ")}
+function render(skipInput=-1){
+  const use=totalSnow(counts,owned),diff=stock-use,full=equalCount(stock,owned);
+  items.forEach((x,i)=>{
+    if(i!==skipInput||n($('m'+i).value)!==counts[i])$('m'+i).value=counts[i];
+    const need=counts[i]*x.cost,buy=exchange(i,counts[i],owned),usedOwned=Math.min(owned[i],need);
+    $('sc'+i).textContent=fmt(buy)+'鱗';
+    $('sn'+i).textContent=fmt(buy*x.rate)+'雪';
+    $('ownedUse'+i).textContent='所持から '+fmt(usedOwned)+'鱗使用';
+    $('ownedLeft'+i).textContent='残る鱗 '+fmt(owned[i]-usedOwned);
+  });
+  $('autoCount').textContent=fmt(full)+'個ずつ';
+  $('used').textContent=fmt(use);
+  $('left').textContent=diff>=0?fmt(diff):'−'+fmt(-diff);
+  $('left').className='val '+(diff>=0?'ok':'warn');
+  $('status').textContent=diff>=0?'✓ 予算内で交換可能':'⚠️ 雪の結晶があと'+fmt(-diff)+'個必要';
+  $('status').className=diff>=0?'ok':'warn';
+  $('adjustNotice').textContent=notice;
+  $('progress').style.width=(stock?Math.min(use/stock*100,100):use?100:0)+'%';
+  $('progress').style.background=diff>=0?'#66c4e4':'#faaf7b';
+  $('plan').textContent=items.map((x,i)=>x.name+'（×'+x.mult.toFixed(1)+'）: '+fmt(counts[i])+'個 / 必要 '+fmt(counts[i]*x.cost)+'鱗 / 所持 '+fmt(owned[i])+'鱗 / 追加交換 '+fmt(exchange(i,counts[i],owned))+'鱗 → 雪'+fmt(snowFor(i,counts[i],owned))+'個').join('\n')+'\n合計：'+fmt(counts.reduce((a,b)=>a+b,0))+'個の変異／雪'+fmt(use)+'個消費／'+(diff>=0?'残り':'不足')+fmt(Math.abs(diff))+'個';
+}
+function setEqual(){readBudget();const k=equalCount(stock,owned);counts=[k,k,k];planCaps=counts.slice();followEqual=true;notice='';render()}
+function editCount(i,value,skipInput=-1){
+  readBudget();followEqual=false;
+  const wanted=counts.slice();wanted[i]=n(value);
+  counts=$('balance').checked?fitCounts(wanted,stock,owned,i):wanted;
+  planCaps=counts.slice();
+  const changes=describeAdjustment(wanted,counts);
+  notice=changes?'自動調整：'+changes:'';
+  render(skipInput);
+}
+function budgetChanged(){
+  readBudget();
+  if($('balance').checked){
+    if(followEqual){const k=equalCount(stock,owned);counts=[k,k,k];planCaps=counts.slice();notice=''}
+    else{counts=fitCounts(planCaps,stock,owned);const changes=describeAdjustment(planCaps,counts);notice=changes?'自動調整：'+changes:''}
+  }else{notice=''}
+  render();
+}
+$('snow').addEventListener('input',budgetChanged);
+$('snow').addEventListener('change',()=>{$('snow').value=n($('snow').value);budgetChanged()});
+items.forEach((x,i)=>{
+  $('o'+i).addEventListener('input',budgetChanged);
+  $('o'+i).addEventListener('change',()=>{$('o'+i).value=n($('o'+i).value);budgetChanged()});
+  $('m'+i).addEventListener('input',()=>editCount(i,$('m'+i).value,i));
+  $('m'+i).addEventListener('change',()=>{$('m'+i).value=counts[i]});
+});
+document.querySelectorAll('[data-dec]').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.dec);editCount(i,counts[i]-1)}));
+document.querySelectorAll('[data-inc]').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.inc);editCount(i,counts[i]+1)}));
+$('balance').addEventListener('change',()=>{
+  readBudget();followEqual=false;
+  const before=counts.slice();counts=$('balance').checked?fitCounts(counts,stock,owned):counts;
+  planCaps=counts.slice();const changes=describeAdjustment(before,counts);
+  notice=changes?'自動調整：'+changes:'';render()
+});
+$('auto').addEventListener('click',setEqual);
+$('zero').addEventListener('click',()=>{counts=[0,0,0];planCaps=counts.slice();followEqual=false;notice='';render()});
+$('copy').addEventListener('click',async()=>{let str=$('plan').textContent+'\n所持雪：'+fmt(stock);try{await navigator.clipboard.writeText(str);$('copy').textContent='コピーしました';setTimeout(()=>$('copy').textContent='計算結果をコピー',1500)}catch(e){prompt('コピー用テキスト',str)}});
+readBudget();render();
 </script></body></html>
